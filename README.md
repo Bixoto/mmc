@@ -31,6 +31,9 @@ print("Users:")
 for user in m.get_users():
     print(f"* {user['username']}")
 
+user = m.get_user("user-id")
+print(user["username"])
+
 for post in m.get_channel_posts(channel_id="..."):
     print(post["message"])
 

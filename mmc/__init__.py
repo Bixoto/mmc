@@ -1,6 +1,6 @@
 from typing import List, Iterable, Tuple, Callable, Any, Iterator, TypeVar
 
-from api_session import APISession, JSONDict
+from api_session import APISession, JSONDict, escape_path
 
 __all__ = ["Mattermost", "__version__"]
 
@@ -62,6 +62,11 @@ class Mattermost(APISession):
         """Get all users."""
         users: Iterator[JSONDict] = self._get_paginated_entities("/users", **kwargs)
         return users
+
+    def get_user(self, user_id: str) -> JSONDict:
+        """Get a user by ID."""
+        user: JSONDict = self.get_json_api(f"/users/{escape_path(user_id)}")
+        return user
 
     @min_version("5.10")
     def get_bots(self, **kwargs: Any) -> Iterator[JSONDict]:
