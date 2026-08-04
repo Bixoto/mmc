@@ -1,4 +1,5 @@
-from typing import List, Iterable, Tuple, Callable, Any, Iterator, TypeVar
+from collections.abc import Callable, Iterable, Iterator
+from typing import Any, TypeVar
 
 from api_session import APISession, JSONDict, escape_path
 
@@ -7,7 +8,7 @@ __all__ = ["Mattermost", "__version__"]
 __version__ = "0.1.2"
 
 
-def ordered_items(response: JSONDict, items_keys: str) -> List[Tuple[str, JSONDict]]:
+def ordered_items(response: JSONDict, items_keys: str) -> list[tuple[str, JSONDict]]:
     return [
         (item_id, response[items_keys][item_id])
         for item_id in response["order"]
@@ -102,9 +103,9 @@ class Mattermost(APISession):
             file for _, file in ordered_items(resp, "file_infos")
         ]
 
-    def get_posts_by_ids(self, ids: List[str]) -> Iterable[JSONDict]:
+    def get_posts_by_ids(self, ids: list[str]) -> Iterable[JSONDict]:
         """Get posts by their IDs."""
-        posts: List[JSONDict] = self.post_api("/posts/ids", json=ids).json()
+        posts: list[JSONDict] = self.post_api("/posts/ids", json=ids).json()
         return posts
 
     def delete_post(self, post_id: str) -> Any:  # TODO: typing
