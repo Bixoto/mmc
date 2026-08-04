@@ -1,5 +1,5 @@
-from collections.abc import Callable, Iterable, Iterator
-from typing import Any, TypeVar
+from collections.abc import Iterable, Iterator
+from typing import Any
 
 from api_session import APISession, JSONDict, escape_path
 
@@ -13,16 +13,6 @@ def ordered_items(response: JSONDict, items_keys: str) -> list[tuple[str, JSONDi
         (item_id, response[items_keys][item_id])
         for item_id in response["order"]
     ]
-
-
-F = TypeVar("F", bound=Callable[..., Any])
-
-
-def min_version(_version: str) -> Callable[[F], F]:
-    def decorator(fn: F) -> F:
-        return fn
-
-    return decorator
 
 
 class Mattermost(APISession):
@@ -69,7 +59,6 @@ class Mattermost(APISession):
         user: JSONDict = self.get_json_api(f"/users/{escape_path(user_id)}")
         return user
 
-    @min_version("5.10")
     def get_bots(self, **kwargs: Any) -> Iterator[JSONDict]:
         """Get all bots."""
         bots: Iterator[JSONDict] = self._get_paginated_entities("/bots", **kwargs)
@@ -92,7 +81,6 @@ class Mattermost(APISession):
             else:
                 return
 
-    @min_version("5.34")
     def get_team_files(self, team_id: str, terms: str) -> Iterable[JSONDict]:
         """Get files matching search terms."""
         resp = self.post_api(f"/teams/{team_id}/files/search", json={
@@ -128,13 +116,11 @@ class Mattermost(APISession):
         total_count: int = payload["total_count"]
         return total_count
 
-    @min_version("7.0")
     def get_total_posts_count(self, **kwargs: Any) -> int:
         """Return the total posts count, for all teams."""
         posts_count: int = self.get_json_api("/usage/posts", **kwargs)["count"]
         return posts_count
 
-    @min_version("7.1")
     def get_total_file_storage_usage_bytes(self, **kwargs: Any) -> int:
         """Return the total file storage usage, in bytes."""
         total_bytes: int = self.get_json_api("/usage/storage", **kwargs)["bytes"]
