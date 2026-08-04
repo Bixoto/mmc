@@ -1,11 +1,12 @@
 from collections.abc import Iterable, Iterator
+from importlib.metadata import version
 from typing import Any
 
 from api_session import APISession, JSONDict, escape_path
 
 __all__ = ["Mattermost", "__version__"]
 
-__version__ = "0.2.0"
+__version__ = version("mmc")
 
 
 def ordered_items(response: JSONDict, items_keys: str) -> list[tuple[str, JSONDict]]:

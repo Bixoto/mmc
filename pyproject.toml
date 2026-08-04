@@ -1,6 +1,6 @@
 [project]
 name = "mmc"
-version = "0.2.0"
+version = "0.3.0"
 description = "Minimal Mattermost API client"
 authors = [{ name = "Baptiste Fontaine", email = "baptiste@bixoto.com" }]
 requires-python = ">=3.10,<4"

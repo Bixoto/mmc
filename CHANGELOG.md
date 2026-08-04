@@ -1,6 +1,6 @@
 # mmc Changelog
 
-## 0.3.0 (unreleased)
+## 0.3.0 (2026/08/04)
 
 * Drop support for Python 3.9
 
