@@ -5,7 +5,7 @@ from api_session import APISession, JSONDict, escape_path
 
 __all__ = ["Mattermost", "__version__"]
 
-__version__ = "0.1.2"
+__version__ = "0.2.0"
 
 
 def ordered_items(response: JSONDict, items_keys: str) -> list[tuple[str, JSONDict]]:

@@ -1,8 +1,9 @@
 # mmc Changelog
 
-## 0.2.0 (unreleased)
+## 0.2.0 (2026/08/04)
 
 * Drop support for Python 3.8
+* Add `get_user`
 * Manage the project with uv instead of poetry
 
 ## 0.1.2 (2026/01/07)
