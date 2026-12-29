@@ -1,12 +1,12 @@
 [project]
 name = "mmc"
-version = "0.3.0"
+version = "0.4.0"
 description = "Minimal Mattermost API client"
 authors = [{ name = "Baptiste Fontaine", email = "baptiste@bixoto.com" }]
-requires-python = ">=3.10,<4"
+requires-python = ">=3.11,<4"
 readme = "README.md"
 license = "MIT"
-dependencies = ["api-session>=1.5.1,<2"]
+dependencies = ["api-session>=3.0.0,<4"]
 
 [project.urls]
 Homepage = "https://github.com/Bixoto/mmc"
@@ -28,4 +28,4 @@ build-backend = "hatchling.build"
 
 [tool.ruff]
 line-length = 120
-target-version = "py310"
+target-version = "py311"

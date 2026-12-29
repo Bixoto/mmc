@@ -1,5 +1,10 @@
 # mmc Changelog
 
+## 0.4.0 (2026/12/29)
+
+* Drop support for Python 3.10
+* Upgrade [`api-session`](https://github.com/Bixoto/api-session) to 3.x
+
 ## 0.3.0 (2026/08/04)
 
 * Drop support for Python 3.9

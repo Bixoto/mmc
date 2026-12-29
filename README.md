@@ -7,10 +7,11 @@ uses.
 
     pip install mmc
 
-Requirement: Python 3.10+, Mattermost 7.1+.
+Requirement: Python 3.11+, Mattermost 7.1+.
 
 * For Python 3.8, use version 0.1.2
 * For Python 3.9, use version 0.2.0
+* For Python 3.10, use version 0.3.0
 
 ## Usage
 
